@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CryptoVerse — About</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+.img-box {
+        width: 550px;
+        height: 250px;
+        background: #001e40;
+        border: 2px dotted #0af;
+        border-radius: 8px;
+    }
+
+    .features, .service-cards, .image-grid {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+  </style>
+</head>
+<body>
+<canvas id="particle-canvas" style="position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+
+<header>
+  <h1>About Crypto & Blockchain</h1>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About Crypto</a>
+    <a href="tokens.html">Tokens</a>
+    <a href="demo.html">Trade(Demo)</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <h2>The Evolution of Digital Currency</h2>
+  <p>
+    Cryptocurrency represents a revolutionary shift in the concept of money and financial technology. 
+    At its core, cryptocurrency is a form of digital or virtual currency secured by cryptography, making 
+    it nearly impossible to counterfeit or manipulate.
+  </p>
+
+  <p>
+    The first and most iconic cryptocurrency, Bitcoin, was introduced in 2009 by an unknown person or group 
+    using the pseudonym Satoshi Nakamoto. Bitcoin demonstrated the power of decentralized finance, allowing 
+    value to be exchanged without traditional banks or central authorities.
+  </p>
+</div>
+
+<div class="card">
+  <h2>Major Types of Cryptocurrencies</h2>
+
+  <h3>Bitcoin (BTC)</h3>
+  <p>
+    Bitcoin remains the leading cryptocurrency. It functions as a store of value and is often referred to as 
+    “digital gold.” Bitcoin runs on a decentralized blockchain network, where transactions are verified by miners.
+  </p>
+
+  <h3>Ethereum (ETH)</h3>
+  <p>
+    Ethereum is more than just a currency. It introduced smart contracts, which are self-executing agreements 
+    built on blockchain. This innovation opened doors to decentralized applications (dApps) and the world of 
+    decentralized finance (DeFi).
+  </p>
+
+  <h3>Stablecoins</h3>
+  <p>
+    Stablecoins are designed to maintain a consistent value by being pegged to real-world assets such as USD. 
+    Examples include USDT and USDC. They offer price stability, making them useful for trading and remittances.
+  </p>
+
+  <h3>Altcoins</h3>
+  <p>
+    Altcoins refer to any cryptocurrency other than Bitcoin. Examples include Cardano, Binance Coin, and Solana. 
+    Many altcoins were created to improve on Bitcoin’s speed, scalability, or functions.
+  </p>
+
+  <h3>Utility Tokens</h3>
+  <p>
+    Utility tokens grant access to specific services or platforms. For example, tokens like Chainlink (LINK) and 
+    Polkadot (DOT) support blockchain ecosystems and technology infrastructure.
+  </p>
+</div>
+
+<div class="card">
+  <h2>The Future of Digital Finance</h2>
+  <p>
+    The world continues to explore blockchain for applications beyond currency, including supply chain tracking, 
+    voting systems, identity management, gaming economies, and data security.
+  </p>
+  <p>
+    Although cryptocurrencies come with volatility and regulatory challenges, they have sparked a global movement 
+    toward decentralized technology, inspiring innovation in finance and beyond.
+  </p>
+</div>
+<section class="section">
+<div class="image-grid">
+    <div class="img-box">
+        <img src="image/download (2).jfif" style="width:550px; height:250px;">
+    </section>
+
+
+</div>
+
+<footer>NeoBlockFinance • CryptoVerse </footer>
+<script>
+        const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+let particleCount = 80;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// Initialize particles
+for (let i = 0; i < particleCount; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        dx: (Math.random() - 0.5) * 1.5,
+        dy: (Math.random() - 0.5) * 1.5
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw particles
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 175, 255, 0.7)';
+        ctx.fill();
+
+        // Move particle
+        p.x += p.dx;
+        p.y += p.dy;
+
+        // Bounce off edges
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+    </script>
+</body>
+</html>

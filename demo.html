@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoLearn Pro</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000014;
+        color: #e0f7ff;
+    }
+
+    /* HEADER + NAV */
+    header {
+        background: rgba(0, 140, 255, 0.2);
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #0af;
+    }
+
+    header h1 {
+        color: #0af;
+        font-size: 28px;
+        text-shadow: 0 0 10px #0af;
+        margin: 0;
+    }
+
+    nav {
+        display: flex;
+        gap: 20px;
+    }
+
+    nav a {
+        color: #e0f7ff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    nav a:hover {
+        color: #0af;
+        text-shadow: 0 0 8px #0af;
+    }
+
+    /* Container & sections */
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px 0;
+    }
+
+    .section {
+        background: linear-gradient(to bottom, #071b2e, #060814);
+        padding: 40px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+        border: 1px solid rgba(80,150,255,0.15);
+        box-shadow: 0 0 12px rgba(0, 153, 255, 0.05);
+    }
+
+    h2 {
+        text-align: center;
+        color: #0af;
+        margin-bottom: 25px;
+        font-size: 26px;
+        text-shadow: 0 0 10px #0af;
+    }
+
+    h4 {
+        color: #0af;
+        margin-bottom: 15px;
+        font-size: 19px;
+        text-shadow: 0 0 10px #0af;
+    }
+
+    input, select, button {
+        padding: 12px;
+        margin: 10px 0;
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid #18314a;
+        font-size: 16px;
+        background: #0c1724;
+        color: #e6f2ff;
+    }
+
+    button {
+        background: #31a3ff;
+        font-weight: bold;
+        color: #00101f;
+        border: none;
+        transition: 0.25s;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #56b7ff;
+    }
+
+    .result-box {
+        background: #07111d;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(100,150,255,0.2);
+    }
+
+    .quiz-option {
+        margin: 12px 0;
+        padding: 14px;
+        background: #0c1525;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s;
+        border: 1px solid rgba(100,150,255,0.2);
+    }
+
+    .quiz-option:hover {
+        background: #132033;
+        border-color: #3fa8ff;
+    }
+
+    #price-prediction button {
+        padding: 12px 25px;
+        margin: 0 10px;
+        border-radius: 8px;
+        font-size: 16px;
+        box-shadow: 0 0 5px #31a3ff, 0 0 10px #0af;
+    }
+
+    #price-prediction button:hover {
+        box-shadow: 0 0 10px #56b7ff, 0 0 20px #0af;
+    }
+
+    .heatmap-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .coin {
+        width: 100px;
+        height: 100px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        font-weight: bold;
+        font-size: 18px;
+        cursor: pointer;
+        color: #fff;
+        background-color: #111;
+        transition: 0.3s;
+        box-shadow: 0 0 5px #0af;
+        user-select: none;
+    }
+
+    .coin.up {
+        background-color: #0f0;
+        box-shadow: 0 0 8px #0f0, 0 0 16px #0af;
+    }
+
+    .coin.down {
+        background-color: #f00;
+        box-shadow: 0 0 8px #f00, 0 0 16px #f0f;
+    }
+
+    .coin:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 12px #0af, 0 0 20px #0af;
+    }
+
+    @keyframes bounce {
+        from { transform: translateY(0); }
+        to { transform: translateY(-10px); }
+    }
+
+    #candleCanvas {
+        box-shadow: 0 0 10px #0af, 0 0 25px #31a3ff;
+        border-radius: 8px;
+    }
+</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+<div id="particles-js" style="position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></div>
+<canvas id="particle-canvas" style="position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+
+<header>
+<h1>NeoBlock Finance</h1>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Crypto</a>
+    <a href="tokens.html">Tokens</a>
+    <a href="demo.html">Trade(Demo)</a>
+    <a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="container">
+
+    <!-- Trading Demo Section -->
+    <div class="section" id="trading-demo">
+        <h2>Trading Demo</h2>
+        <label>Choose Crypto</label>
+        <select id="coin">
+            <option value="Bitcoin">Bitcoin (BTC)</option>
+            <option value="Ethereum">Ethereum (ETH)</option>
+            <option value="BNB">BNB</option>
+        </select>
+
+        <label>Amount</label>
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <label>Currency</label>
+        <select id="currency">
+            <option value="USD">USD</option>
+            <option value="NGN">NGN (Naira)</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="JPY">JPY</option>
+        </select>
+
+        <button onclick="trade('buy')">Buy</button>
+        <button onclick="trade('sell')">Sell</button>
+
+        <div id="tradeResult" class="result-box"></div>
+    </div>
+
+    <!-- Steps Section -->
+    <div class="section" id="trading-steps">
+        <h2>How Crypto Trading Works</h2>
+        <h4>Steps to Trade</h4>
+        <ul>
+            <li>Create an account on an exchange</li>
+            <li>Verify your identity</li>
+            <li>Deposit funds</li>
+            <li>Choose a cryptocurrency</li>
+            <li>Select buy or sell</li>
+            <li>Monitor your investment</li>
+            <li>Withdraw earnings</li>
+        </ul>
+    </div>
+
+    <!-- Live Chart Section -->
+    <div class="section" id="charts">
+        <h2>Live Price Chart</h2>
+        <div id="tradingview-widget-container" style="height:400px;">
+            <iframe src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview" width="100%" height="400" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div class="section" id="price-prediction">
+        <h2>Price Prediction Challenge</h2>
+        <p>Guess whether the next price movement of the coin will be <b>UP</b> or <b>DOWN</b>!</p>
+
+        <label>Select Coin:</label>
+        <select id="predictCoin">
+            <option value="Bitcoin">Bitcoin (BTC)</option>
+            <option value="Ethereum">Ethereum (ETH)</option>
+            <option value="BNB">BNB</option>
+        </select>
+
+        <div style="margin:20px 0;">
+            <button onclick="makePrediction('up')">⬆ Up</button>
+            <button onclick="makePrediction('down')">⬇ Down</button>
+        </div>
+
+        <div id="predictionResult" class="result-box">
+            Current Price: $<span id="currentPrice">50000</span>
+        </div>
+
+        <div id="quizOutput" class="result-box" style="margin-top:20px;"></div>
+    </div>
+
+    <!-- Coin Heatmap -->
+    <div class="section" id="coin-heatmap">
+        <h2>Hot-or-Not Coin Heatmap</h2>
+        <p>Click a coin to see its price movement!</p>
+        <div class="heatmap-grid">
+            <div class="coin" data-coin="Bitcoin">BTC</div>
+            <div class="coin" data-coin="Ethereum">ETH</div>
+            <div class="coin" data-coin="BNB">BNB</div>
+            <div class="coin" data-coin="Dogecoin">DOGE</div>
+            <div class="coin" data-coin="Cardano">ADA</div>
+            <div class="coin" data-coin="Solana">SOL</div>
+        </div>
+        <div id="coinAnimation" class="result-box" style="margin-top:20px;">
+            Click a coin to see movement.
+        </div>
+    </div>
+
+    <!-- Candlestick Tap Game -->
+    <div class="section" id="candlestick-game-section">
+        <h2>Candlestick Tap Game</h2>
+        <p>Tap the chart when you think the candle will close higher or lower!</p>
+        <canvas id="candleCanvas" width="600" height="200" style="background:#001e40; margin-bottom:20px;"></canvas>
+        <div style="display:flex; justify-content:center; gap:20px;">
+            <button onclick="guess('up')">📈 Up</button>
+            <button onclick="guess('down')">📉 Down</button>
+        </div>
+        <div id="candleResult" class="result-box" style="margin-top:20px;">
+            Make your prediction!
+        </div>
+    </div>
+</div>
+
+<script>
+/* ---------------- TRADING DEMO ---------------- */
+function trade(type) {
+    let coin = document.getElementById('coin').value;
+    let amount = Number(document.getElementById('amount').value);
+    let currency = document.getElementById('currency').value;
+
+    if (!amount || amount <= 0) {
+        document.getElementById('tradeResult').innerHTML = 'Enter a valid amount.';
+        return;
+    }
+
+    const symbols = { USD: "$", NGN: "₦", EUR: "€", GBP: "£", JPY: "¥" };
+    const rates = { USD: 1, NGN: 1600, EUR: 0.9, GBP: 0.8, JPY: 140 };
+
+    let converted = (amount / rates[currency]).toFixed(2);
+    let randomProfit = (Math.random() * 20 - 10).toFixed(2);
+
+    document.getElementById('tradeResult').innerHTML = `
+        You decided to <b>${type.toUpperCase()}</b> ${coin}.<br>
+        Amount: <b>${symbols[currency]}${amount}</b> (${converted} USD)<br>
+        Result: <b>${randomProfit}%</b> change.
+    `;
+}
+
+/* ---------------- PARTICLES ---------------- */
+const particleCanvas = document.getElementById('particle-canvas');
+const particleCtx = particleCanvas.getContext('2d');
+let particles = [];
+let particleCount = 80;
+
+function resizeCanvas() {
+    particleCanvas.width = window.innerWidth;
+    particleCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < particleCount; i++) {
+    particles.push({
+        x: Math.random() * particleCanvas.width,
+        y: Math.random() * particleCanvas.height,
+        r: Math.random() * 3 + 1,
+        dx: (Math.random() - 0.5) * 1.5,
+        dy: (Math.random() - 0.5) * 1.5
+    });
+}
+
+function drawParticles() {
+    particleCtx.clearRect(0,0,particleCanvas.width,particleCanvas.height);
+    particles.forEach(p => {
+        particleCtx.beginPath();
+        particleCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        particleCtx.fillStyle='rgba(0,175,255,0.7)';
+        particleCtx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if (p.x<0||p.x>particleCanvas.width) p.dx*=-1;
+        if (p.y<0||p.y>particleCanvas.height) p.dy*=-1;
+    });
+    requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ---------------- PRICE PREDICTION ---------------- */
+let prices = { Bitcoin: 50000, Ethereum: 4000, BNB: 500 };
+function makePrediction(direction){
+    const coin=document.getElementById('predictCoin').value;
+    const currentPrice=prices[coin];
+    const change=currentPrice*(Math.random()*0.1-0.05);
+    const nextPrice=currentPrice+change;
+    prices[coin]=nextPrice;
+    const userCorrect=(direction==='up' && nextPrice>currentPrice)||(direction==='down' && nextPrice<currentPrice);
+    document.getElementById('predictionResult').innerHTML=`
+        Coin: ${coin}<br>
+        Previous Price: $${currentPrice.toFixed(2)}<br>
+        New Price: $${nextPrice.toFixed(2)}<br>
+        Your Prediction: ${direction.toUpperCase()}<br>
+        Result: <b style="color:${userCorrect?'#0f0':'#f00'}">${userCorrect?'Correct!':'Wrong!'}</b>
+    `;
+}
+
+/* ---------------- COIN HEATMAP ---------------- */
+const coins = document.querySelectorAll('.coin');
+const coinAnimation = document.getElementById('coinAnimation');
+function getTrend(){ return Math.random() > 0.5 ? 'up':'down'; }
+coins.forEach(coin=>{
+    coin.addEventListener('click',()=>{
+        const trend=getTrend();
+        coin.classList.remove('up','down');
+        coin.classList.add(trend);
+        let bars='';
+        for(let i=0;i<5;i++){ bars+=`<div style="width:6px;height:${Math.floor(Math.random()*50)+10}px;background:${trend==='up'?'#0f0':'#f00'};animation:bounce 0.5s infinite alternate;"></div>`;}
+        coinAnimation.innerHTML=`<b>${coin.dataset.coin}</b> is trending <span style="color:${trend==='up'?'#0f0':'#f00'}">${trend.toUpperCase()}</span><div style="display:flex;gap:2px;justify-content:center;margin-top:10px;">${bars}</div>`;
+    });
+});
+
+/* ---------------- CANDLESTICK GAME ---------------- */
+const candleCanvas = document.getElementById('candleCanvas');
+const candleCtx = candleCanvas.getContext('2d');
+const candleResultBox = document.getElementById('candleResult');
+let candleValue=100, candleHistory=[], currentPrediction=null;
+
+function drawCandle(){
+    candleCtx.clearRect(0,0,candleCanvas.width,candleCanvas.height);
+    let baseY=candleCanvas.height-50;
+    for(let i=0;i<candleHistory.length;i++){
+        let x=i*20+10;
+        let y=baseY-candleHistory[i];
+        candleCtx.fillStyle='#0af';
+        candleCtx.fillRect(x,y,10,candleHistory[i]);
+        candleCtx.strokeStyle='#31a3ff';
+        candleCtx.strokeRect(x,y,10,candleHistory[i]);
+    }
+}
+function updateCandle(){
+    candleValue+=Math.random()*20-10;
+    candleValue=Math.max(20,Math.min(180,candleValue));
+    candleHistory.push(candleValue);
+    if(candleHistory.length>25) candleHistory.shift();
+    drawCandle();
+}
+setInterval(updateCandle,500);
+function guess(direction){
+    if(!currentPrediction){
+        currentPrediction=direction;
+        setTimeout(()=>{
+            let last=candleHistory[candleHistory.length-1];
+            let prev=candleHistory[candleHistory.length-2];
+            let actual=last>prev?'up':'down';
+            if(currentPrediction===actual){
+                candleResultBox.innerHTML=`Correct! Candle moved ${actual.toUpperCase()}.`;
+                candleResultBox.style.color='#0f0';
+                candleResultBox.style.textShadow='0 0 15px #0f0,0 0 30px #0f0';
+            }else{
+                candleResultBox.innerHTML=`Incorrect! Candle moved ${actual.toUpperCase()}.`;
+                candleResultBox.style.color='#f00';
+                candleResultBox.style.textShadow='0 0 15px #f00,0 0 30px #f00';
+            }
+            currentPrediction=null;
+        },600);
+    }
+}
+</script>
+</body>
+</html

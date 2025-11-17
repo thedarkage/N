@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<title>CryptoVerse — Contact</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<canvas id="particle-canvas" style="position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+
+<header>
+  <h1>Contact & Login</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Crypto</a>
+    <a href="tokens.html">Tokens</a>
+    <a href="demo.html">Trade(Demo)</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+
+<!-- Contact Info -->
+<div class="card">
+  <h2>Get in Touch</h2>
+  <p>Have questions about our currencies Reach out below.</p>
+  <p>Email:    neoblockfinance@yahoo.org <b></b></p>
+
+  <div class="img-slot"><img src="image/support (3).jfif" style="width:350px; height:258px;"></div>
+  
+</div>
+
+<!-- Login Panel -->
+<div class="card">
+  <h2>Login</h2>
+  <p>Access our Crypto dashboard </p>
+
+  <label>Email</label><br>
+  <input type="email" class="input" placeholder="Enter email" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #5acaff; background:rgba(0,20,50,0.5); color:#bfe8ff;">
+
+  <label>Password</label><br>
+  <input type="password" class="input" placeholder="Enter password" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #5acaff; background:rgba(0,20,50,0.5); color:#bfe8ff;">
+
+  <a class="btn" href="thanks.html">
+  <button class="btn" style="width:100%; padding:12px; font-size:16px; margin-top:5px; background:rgba(0,100,255,0.4); border:1px solid #5acaff; border-radius:8px; color:#c8f1ff;">
+    Login 
+  </button>
+  </a>
+  <p style="font-size:12px; opacity:0.7; margin-top:8px;"></p>
+</div>
+
+</div>
+
+<footer>NeoBlockFinance • CryptoVerse</footer>
+<script>
+        const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+let particleCount = 80;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// Initialize particles
+for (let i = 0; i < particleCount; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        dx: (Math.random() - 0.5) * 1.5,
+        dy: (Math.random() - 0.5) * 1.5
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw particles
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 175, 255, 0.7)';
+        ctx.fill();
+
+        // Move particle
+        p.x += p.dx;
+        p.y += p.dy;
+
+        // Bounce off edges
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+    </script>
+</body>
+</html>

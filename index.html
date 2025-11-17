@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoBlock Finance - Home</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000014;
+        color: #e0f7ff;
+    }
+
+    header {
+        background: rgba(0, 140, 255, 0.2);
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #0af;
+    }
+
+    header h1 {
+        color: #0af;
+        font-size: 28px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        color: #e0f7ff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover {
+        color: #0af;
+        text-shadow: 0 0 8px #0af;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 100px 20px;
+        background: linear-gradient(to bottom right, #00142a, #000014);
+    }
+
+    .hero h2 {
+        font-size: 38px;
+        margin-bottom: 20px;
+        color: #0af;
+        text-shadow: 0 0 10px #0af;
+    }
+
+    .hero p {
+        font-size: 18px;
+        max-width: 700px;
+        margin: auto;
+        opacity: 0.9;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: #0af;
+        color: #000;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    .btn:hover {
+        background: #0090e0;
+        box-shadow: 0 0 15px #0af;
+    }
+
+    .section {
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    .section h3 {
+        color: #0af;
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+
+    .features, .service-cards, .image-grid {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .card {
+        background: rgba(0, 140, 255, 0.1);
+        width: 300px;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #0af;
+    }
+
+    .img-box {
+        width: 350px;
+        height: 200px;
+        background: #001e40;
+        border: 2px dotted #0af;
+        border-radius: 8px;
+    }
+
+    .ico-coins {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.ico-coin {
+    width: 80px;
+    height: 80px;
+    background-color: #111;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #0af, 0 0 15px #31a3ff;
+    cursor: grab;
+    user-select: none;
+}
+
+.ico-coin:active {
+    cursor: grabbing;
+}
+
+.ico-vault {
+    width: 250px;
+    height: 150px;
+    margin: 20px auto;
+    background: rgba(0,20,40,0.8);
+    border: 2px solid #0af;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #0af;
+    font-weight: bold;
+    box-shadow: 0 0 15px #0af, 0 0 30px #31a3ff;
+    transition: 0.3s;
+}
+
+.ico-vault.dragover {
+    box-shadow: 0 0 25px #0f0, 0 0 50px #0f0;
+}
+
+</style>
+</head>
+<body>
+<canvas id="particle-canvas" style="position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+<header>
+    <h1>NeoBlock Finance</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Crypto</a>
+        <a href="tokens.html">Tokens</a>
+        <a href="demo.html">Trade(Demo)</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to NeoBlock Finance</h2>
+    <p>Your futuristic portal into safe, secure, and transparent blockchain finance. Explore crypto markets, learn, trade, and join the next era of digital evolution.</p>
+    <a class="btn" href="tokens.html">View tokens</a>
+</section>
+
+<section class="section">
+    <h3>Our Services</h3>
+    <div class="service-cards">
+        <div class="card">Crypto Portfolio Management</div>
+        <div class="card">Market Analysis & Research</div>
+        <div class="card">Secure Wallet Solutions</div>
+    </div>
+</section>
+
+<section class="section">
+    <h3>Visual Layout Preview</h3>
+    <p>Placeholders for our crypto banners.</p>
+    <div class="image-grid">
+    <div class="img-box">
+        <img src="image/banner2.jfif" style="width:350px; height:200px;">
+    </div>
+    <div class="img-box">
+        <img src="image/Banner.jfif" style="width:350px; height:200px;">
+    </div>
+    <div class="img-box">
+        <img src="image/Banner(3).jfif" style="width:350px; height:200px;">
+    </div>
+</div>
+
+<div class="section">
+  <div class="neon-card" id="ico-card">
+    <h2>Mini ICO Launch Game</h2>
+    <p>Drag coins into the vault to invest. Then watch your profit/loss!</p>
+
+    <div class="ico-coins">
+      <div class="ico-coin" draggable="true" data-coin="NBU">NBU</div>
+      <div class="ico-coin" draggable="true" data-coin="NGOV">NGOV</div>
+      <div class="ico-coin" draggable="true" data-coin="AIC">AIC</div>
+    </div>
+
+    <div class="ico-vault" id="vault">
+      <p>Drop Coins Here</p>
+    </div>
+
+    <button id="launchBtn">Launch ICO</button>
+    <div id="icoResult" class="result-box" style="margin-top:20px;">
+      No investments yet.
+    </div>
+  </div>
+</div>
+
+</section>
+<script>
+        const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+let particleCount = 80;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// Initialize particles
+for (let i = 0; i < particleCount; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        dx: (Math.random() - 0.5) * 1.5,
+        dy: (Math.random() - 0.5) * 1.5
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw particles
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 175, 255, 0.7)';
+        ctx.fill();
+
+        // Move particle
+        p.x += p.dx;
+        p.y += p.dy;
+
+        // Bounce off edges
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+const coins = document.querySelectorAll('.ico-coin');
+const vault = document.getElementById('vault');
+const launchBtn = document.getElementById('launchBtn');
+const icoResult = document.getElementById('icoResult');
+
+let investedCoins = [];
+
+// Drag & Drop
+coins.forEach(coin => {
+  coin.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('text', coin.dataset.coin);
+  });
+});
+
+vault.addEventListener('dragover', e => {
+  e.preventDefault();
+  vault.classList.add('dragover');
+});
+
+vault.addEventListener('dragleave', () => {
+  vault.classList.remove('dragover');
+});
+
+vault.addEventListener('drop', e => {
+  e.preventDefault();
+  vault.classList.remove('dragover');
+  const coinName = e.dataTransfer.getData('text');
+  if (!investedCoins.includes(coinName)) {
+    investedCoins.push(coinName);
+    icoResult.innerHTML = `Invested in: ${investedCoins.join(', ')}`;
+  }
+});
+
+// Launch ICO
+launchBtn.addEventListener('click', () => {
+  if (investedCoins.length === 0) {
+    icoResult.innerHTML = 'Drop some coins into the vault first!';
+    return;
+  }
+
+  icoResult.innerHTML = 'Launching ICO...';
+  
+  setTimeout(() => {
+    let results = investedCoins.map(c => {
+      let change = (Math.random() * 50 - 25).toFixed(2); // ±25%
+      let color = change >= 0 ? '#0f0' : '#f00';
+      return `<span style="color:${color}; text-shadow:0 0 10px ${color}">${c}: ${change}%</span>`;
+    }).join('<br>');
+
+    icoResult.innerHTML = `
+      ICO Results:<br>
+      ${results}
+    `;
+
+    // Neon flash effect
+    icoResult.style.textShadow = '0 0 10px #0af, 0 0 25px #31a3ff';
+    investedCoins = []; // reset for next launch
+  }, 2000); // 2s countdown
+});
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoBlock Finance - Tokens</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #000014;
+        color: #e0f7ff;
+    }
+
+    header {
+        background: rgba(0, 140, 255, 0.2);
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #0af;
+    }
+
+    header h1 {
+        color: #0af;
+        font-size: 28px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        color: #e0f7ff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover {
+        color: #0af;
+        text-shadow: 0 0 8px #0af;
+    }
+
+    .section {
+        padding: 50px 20px;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .section h2 {
+        color: #0af;
+        font-size: 34px;
+        text-align: center;
+        text-shadow: 0 0 10px #0af;
+    }
+
+    .intro-text {
+        text-align: center;
+        max-width: 700px;
+        margin: auto;
+        font-size: 18px;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+
+    .token-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+        color: #e0f7ff;
+    }
+
+    .token-table th, .token-table td {
+        border: 1px solid #0af;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .token-table th {
+        background: rgba(5, 39, 66, 0.3);
+        font-size: 18px;
+    }
+
+    .token-card-container {
+        margin-top: 40px;
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .token-card {
+        background: rgba(0, 140, 255, 0.12);
+        border: 1px solid #0af;
+        padding: 20px;
+        width: 300px;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .img-box {
+        width: 200px;
+        height: 200px;
+        margin: auto;
+        background: #001e40;
+        border: 2px dotted #0af;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .chart {
+        width: 100%;
+        height: 250px;
+        background: #001e40;
+        border: 2px dotted #0af;
+        margin-top: 30px;
+        border-radius: 8px;
+    }
+
+    .spinner-wheel {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.coin-slot {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #111;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 5px #0af, 0 0 15px #31a3ff;
+}
+
+.coin-slot:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 12px #0af, 0 0 25px #0af;
+}
+
+#market-spinner button {
+    background: #31a3ff;
+    color: #00101f;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 5px #0af, 0 0 15px #31a3ff;
+}
+
+#market-spinner button:hover {
+    background: #56b7ff;
+    box-shadow: 0 0 10px #56b7ff, 0 0 20px #0af;
+}
+
+.neon-card {
+    background: rgba(0, 20, 40, 0.8);
+    border: 2px solid #0af;
+    border-radius: 15px;
+    padding: 30px 20px;
+    max-width: 700px;
+    margin: 40px auto;
+    box-shadow: 0 0 15px #0af, 0 0 30px #31a3ff;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.neon-card:hover {
+    box-shadow: 0 0 25px #0af, 0 0 50px #31a3ff;
+}
+
+.neon-card h2 {
+    color: #0af;
+    text-shadow: 0 0 10px #0af, 0 0 20px #31a3ff;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.neon-card p {
+    color: #e0f7ff;
+    margin-bottom: 20px;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+
+    
+</style>
+</head>
+<body>
+    <canvas id="particle-canvas" style="position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1;"></canvas>
+
+<header>
+    <h1>NeoBlock Finance</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Crypto</a>
+        <a href="tokens.html">Tokens</a>
+        <a href="demo.html">Trade(Demo)</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="section">
+    <h2>Token Overview</h2>
+    <p class="intro-text">
+        Below are the fictional blockchain assets created for this showcase. These tokens demonstrate
+        utility, design, and imagined performance models.
+        None of this is real. If it were, trust me, we'd both be rich and you wouldn’t be here right now.
+    </p>
+
+    <table class="token-table">
+        <tr>
+            <th>Token</th>
+            <th>Symbol</th>
+            <th>Supply</th>
+            <th>Chain</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>NeoBlock Utility Coin</td>
+            <td>NBU</td>
+            <td>1,000,000,000</td>
+            <td>Ethereum</td>
+            <td>Active</td>
+        </tr>
+        <tr>
+            <td>Neo Governance Token</td>
+            <td>NGOV</td>
+            <td>250,000,000</td>
+            <td>Polygon</td>
+            <td>Active</td>
+        </tr>
+        <tr>
+            <td>Experimental AI Credit</td>
+            <td>AIC</td>
+            <td>50,000,000</td>
+            <td>BNB Chain</td>
+            <td>Beta</td>
+        </tr>
+    </table>
+
+    <div class="token-card-container">
+        <div class="token-card">
+            <div class="img-box"><div class="img-box"><img src="image/NBU (3).jfif" style="width:200px; height:200px;"></div></div>
+            <h3>NBU Token</h3>
+            <p>Primary currency used across the NeoBlock ecosystem for payments, transactions, and staking.</p>
+        </div>
+
+        <div class="token-card">
+            <div class="img-box"><div class="img-box"><img src="image/NGOV (3).jfif" style="width:200px; height:200px;"></div></div>
+            <h3>NGOV Token</h3>
+            <p>Holders participate in voting, governance proposals, and ecosystem decisions.</p>
+        </div>
+
+        <div class="token-card">
+            <div class="img-box"><img src="image/AIC(3).jfif" style="width:200px; height:200px;"></div>
+            <h3>AIC Token</h3>
+            <p>Experimental token powering AI-driven network intelligence and analytics.</p>
+        </div>
+    </div>
+
+    <h2 style="margin-top:50px;">Token Performance Snapshot</h2>
+    <div class="chart">
+      <img src="image/images.jfif" alt="Token Performance" style="width:100%; height:250px;">
+    </div>
+
+    <div class="section">
+  <div class="neon-card" id="market-spinner-card">
+    <h2>Neon Market Spinner</h2>
+    <p>Click “Spin” to see which coin surges or drops!</p>
+
+    <div class="spinner-wheel">
+        <div class="coin-slot" data-coin="Bitcoin">BTC</div>
+        <div class="coin-slot" data-coin="Ethereum">ETH</div>
+        <div class="coin-slot" data-coin="BNB">BNB</div>
+        <div class="coin-slot" data-coin="Dogecoin">DOGE</div>
+        <div class="coin-slot" data-coin="Cardano">ADA</div>
+        <div class="coin-slot" data-coin="Solana">SOL</div>
+    </div>
+
+    <button onclick="spinWheel()">Spin</button>
+
+    <div id="spinResult" class="result-box" style="margin-top:20px;">
+        Click Spin to start!
+    </div>
+  </div>
+</div>
+
+
+    
+</section>
+<script>const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+let particleCount = 80;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+// Initialize particles
+for (let i = 0; i < particleCount; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 3 + 1,
+        dx: (Math.random() - 0.5) * 1.5,
+        dy: (Math.random() - 0.5) * 1.5
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw particles
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 175, 255, 0.7)';
+        ctx.fill();
+
+        // Move particle
+        p.x += p.dx;
+        p.y += p.dy;
+
+        // Bounce off edges
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+
+    requestAnimationFrame(draw);
+}
+draw();
+
+function spinWheel() {
+    const slots = document.querySelectorAll('.coin-slot');
+    const resultBox = document.getElementById('spinResult');
+
+    // Reset all slot glows
+    slots.forEach(slot => slot.style.boxShadow = '0 0 5px #0af, 0 0 15px #31a3ff');
+
+    // Pick random coin
+    const pickedSlot = slots[Math.floor(Math.random() * slots.length)];
+    const coin = pickedSlot.dataset.coin;
+
+    // Animate glow for suspense
+    let flashCount = 0;
+    const flashInterval = setInterval(() => {
+        pickedSlot.style.boxShadow = flashCount % 2 === 0 
+            ? '0 0 20px #0f0, 0 0 40px #0f0' 
+            : '0 0 5px #0af, 0 0 15px #31a3ff';
+        flashCount++;
+        if(flashCount > 6) clearInterval(flashInterval);
+    }, 150);
+
+    // After animation, show gain/loss
+    setTimeout(() => {
+        const change = (Math.random() * 20 - 10).toFixed(2); // ±10%
+        const color = change >= 0 ? '#0f0' : '#f00';
+        resultBox.innerHTML = `
+            Coin: <b>${coin}</b><br>
+            Market Movement: <span style="color:${color}">${change}%</span>
+        `;
+        resultBox.style.textShadow = '0 0 10px #0af, 0 0 25px #31a3ff';
+    }, 1200);
+}
+
+</script>
+
+</body>
+</html>
